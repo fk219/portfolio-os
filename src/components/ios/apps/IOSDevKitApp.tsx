@@ -1,5 +1,6 @@
 "use client";
 
+import "@/styles/devkit.css";
 import { useState, type KeyboardEvent } from "react";
 import { SystemIcon } from "@/components/icons/SystemIcon";
 import { useFrameRate } from "@/lib/hooks";

@@ -1,5 +1,6 @@
 "use client";
 
+import "@/styles/devkit.css";
 import { useState } from "react";
 import { SystemIcon } from "@/components/icons/SystemIcon";
 import type { SystemIconName } from "@/components/icons/SystemIcon";

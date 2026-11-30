@@ -1,5 +1,6 @@
 "use client";
 
+import "@/styles/store.css";
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { SystemIcon } from "@/components/icons/SystemIcon";

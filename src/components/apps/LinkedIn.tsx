@@ -1,5 +1,6 @@
 "use client";
 
+import "@/styles/social.css";
 import { SystemIcon } from "@/components/icons/SystemIcon";
 import { certifications, education, careerRoles } from "@/data/career";
 import { profile } from "@/data/profile";

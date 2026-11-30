@@ -110,13 +110,13 @@ export const projects: Project[] = [
     screenshots: [
       {
         src: "/projects/photo-social/home.png",
-        alt: "PhotoSocial Following feed with a story rail, post card and unread notification badge",
+        alt: "PhotoSocial Following feed with the story rail and a post card",
         width: 1425,
         height: 1000,
       },
       {
-        src: "/projects/photo-social/messages.png",
-        alt: "PhotoSocial direct messages with a conversation list, shared post card and read receipt",
+        src: "/projects/photo-social/explore.png",
+        alt: "PhotoSocial Explore grid of photos from the community",
         width: 1425,
         height: 1000,
       },
@@ -195,7 +195,7 @@ export const projects: Project[] = [
     screenshots: [
       {
         src: "/projects/mood-music/home.png",
-        alt: "MoodMusic listening room with a happy mood ring, manual check-in and now-playing bar",
+        alt: "MoodMusic listening room with the record player, mood check-in and now-playing bar",
         width: 1425,
         height: 1000,
       },
@@ -362,8 +362,8 @@ export const projects: Project[] = [
       {
         src: "/projects/research-desk/sources.png",
         alt: "ResearchDesk source cards with numbered references and source links",
-        width: 1440,
-        height: 1000,
+        width: 940,
+        height: 280,
       },
     ],
     cover: {

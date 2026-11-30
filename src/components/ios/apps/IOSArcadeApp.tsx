@@ -1,5 +1,6 @@
 "use client";
 
+import "@/styles/store.css";
 import { useState } from "react";
 import { SystemIcon } from "@/components/icons/SystemIcon";
 import { BugHunt } from "@/components/arcade/BugHunt";
