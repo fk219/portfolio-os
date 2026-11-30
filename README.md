@@ -137,7 +137,7 @@ The site includes a print-only resume surface and a downloadable two-page PDF at
 ## Performance and motion
 
 - Every Mac app and every iPhone app loads as its own client chunk. The shell, wallpaper, icons, and data stay in the initial bundle; opening an app fetches only that app's code.
-- App-specific styles ship with their app chunk too: Store/Arcade, DevKit, Career/Links, and LinkedIn/GitHub no longer block the first paint. Initial CSS is about **35 KB transfer** (down from roughly 80 KB).
+- App-specific styles ship with their app chunk too: Store/Arcade, DevKit, Career/Links, and LinkedIn/GitHub no longer block the first paint. Initial CSS is about **60 KB transfer / 280 KB decoded** (down from roughly 80 KB / 335 KB).
 - Dock and Launchpad items prefetch their chunk on hover, focus, or pointer-down, and iOS app icons prefetch on the same intent. A lightweight app-loading state covers the gap without shifting layout.
 - The Dubai weather request starts only when the Utilities page or lock screen is opened, not on the first home-screen paint.
 - The project stack, project gallery, and later iOS project cards use `content-visibility: auto` with intrinsic placeholder sizes, so offscreen work is skipped without moving the scrollbar.
