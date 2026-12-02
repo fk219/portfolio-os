@@ -102,8 +102,9 @@ export function ResumeSheet() {
                 <span>{project.category}</span>
               </div>
               <p>{project.tagline}</p>
+              <p>{project.highlights[0]}</p>
               <p className="resume__project-stack">
-                {project.stack.join(" · ")}
+                {project.stack.slice(0, 5).join(" · ")}
               </p>
             </article>
           ))}

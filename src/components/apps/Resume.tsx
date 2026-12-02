@@ -44,7 +44,7 @@ export function Resume() {
     "Selected work",
     ...featuredProjects.map(
       (project) =>
-        `${project.name} - ${project.category}: ${project.tagline} (${project.stack.join(", ")})`,
+        `${project.name} - ${project.category}: ${project.tagline} ${project.highlights[0]} (${project.stack.slice(0, 5).join(", ")})`,
     ),
     "",
     "Toolkit",

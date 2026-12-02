@@ -51,7 +51,7 @@ export interface Project {
   };
 }
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     slug: "photo-social",
     name: "PhotoSocial",
@@ -96,12 +96,11 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      "A full social graph: posts, stories, likes, nested comments and comment likes, follows, saves, blocks and reports.",
-      "Direct messages with conversation unread counts, shared post cards, read receipts and incremental polling without a realtime service.",
-      "Notifications for likes, comments, replies, follows and mentions, with live unread badges in the navigation.",
-      "People, caption and hashtag search, suggested accounts, follower lists and a private Saved grid.",
-      "Stories expire after 24 hours through a MongoDB TTL index; the viewer supports keyboard navigation and seen state.",
-      "Cursor pagination, a warmed stale-while-revalidate guest feed cache and batched reads keep the feed fast on a free Render instance.",
+      "A token-gated moderation queue hides, restores, or dismisses reported content, and hidden posts disappear from feed, search, and comments.",
+      "A 10k-post feed benchmark measured public p50 40.92 ms / p95 75.26 ms and following p50 51.83 ms / p95 111.89 ms.",
+      "A full social graph: posts, stories, likes, nested comments, follows, saves, blocks, reports, and notifications.",
+      "Direct messages with unread counts, read receipts, shared post cards, and incremental polling without a realtime service.",
+      "11 API tests and Playwright publish/like/save/search E2E cover the loop, including the moderation path.",
     ],
     contextNote:
       "The live demo uses the shared demo_photo account, pre-filled on the sign-in page. The API runs on Render's free plan, so the first request after idle may take a moment.",
@@ -182,11 +181,11 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      "On-device MediaPipe face landmarks map an expression to neutral, happy, sad, angry, or surprised without sending a frame off the device.",
-      "The manual check-in uses the same mood path, so the room works with or without camera access.",
+      "A 30-second queue cache cut repeat reads from p50 1.929 ms to 0.002 ms (964.5x) in the local benchmark.",
+      "8 classifier cases and 11 API tests cover thresholds, cache hits, camera throttling, and private journals.",
+      "A queue evaluation resolved 5/5 cases as expected with zero duplicates and zero non-deterministic results.",
+      "On-device MediaPipe landmarks map an expression to a mood without sending a frame off the device.",
       "A private seven-day journal counts moods, marks camera versus manual reads, and can be cleared without touching the catalog.",
-      "A protected Studio accepts tagged MP3s with ID3 titles and embedded covers, then files them into the right mood.",
-      "JWT cookies, bcrypt hashing, token-version revocation, Helmet headers, and scoped rate limits sit behind the room.",
     ],
     contextNote:
       "The live demo opens in one click from the sign-in page. The camera path runs in the browser, and the API uses Render's free plan, so the first request after idle may take a moment.",
@@ -257,11 +256,11 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      "Two model selectors backed by a curated OpenRouter catalog; the pair is saved locally and checked before a bout.",
-      "Fighters answer in parallel while a separate judge uses structured output and defensive JSON parsing to return typed scores, feedback and a winner.",
-      "A no-key fallback pair keeps the live demo working, and the UI presents it as an intentional demo bout instead of a broken selector.",
-      "Shareable #b= reports compress the full scorecard into a URL, with Markdown export and a local battle history.",
-      "Per-IP limits, prompt caps, a 60-second timeout, and an LRU cache make repeated prompts cheap and safe.",
+      "Battles persist in MongoDB with a 180-day TTL; a global leaderboard tracks wins, losses, and ties.",
+      "A judge position-bias report re-judged 4 battles with 100% winner agreement and a 0.50 mean score delta.",
+      "Streaming SSE responses with provider retries, a circuit breaker, and per-call latency/token telemetry.",
+      "Fighters answer in parallel while a separate judge returns typed scores, feedback, and a winner.",
+      "43 API tests and Playwright E2E cover the arena, persistence, and history."
     ],
     contextNote:
       "The live demo runs the no-key fallback pair, Cohere vs Groq. The OpenRouter catalog and selectors are wired and activate with an OpenRouter key. The API is on Render's free plan, so a cold start can take up to a minute.",
@@ -336,11 +335,11 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      "Tavily search results are captured by the backend; every answer stores numbered sources beside the prose.",
+      "A 15-query citation evaluation measured 100% Recall@1, 1.000 MRR, 92.3% precision, and zero false positives.",
+      "Async ingestion with resume-on-boot, chunking, and hybrid retrieval over a private document library.",
+      "Every answer stores numbered sources; the Library UI exposes the chunks and their lexical gate.",
       "Threads are saved per account, grouped by date, renameable, pinnable, and exportable as Markdown.",
-      "A share link exposes a clean read-only report with no account identity and can be switched off.",
-      "A one-click demo desk seeds example research threads without asking for an email.",
-      "Daily quotas, per-IP limits, HTTP-only sessions, and token-version logout keep the workspace honest.",
+      "14 API tests and a Playwright library flow cover upload, retrieval, and cited answers.",
     ],
     contextNote:
       "The live API runs on Render's free plan and answers through Groq and Tavily. The one-click demo desk is shared and seeded with three sample notes.",
@@ -416,10 +415,10 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      "Search by title or author, filter by category and price, sort results, and page through the catalogue on the API side.",
-      "Copy-level listings carry the details that make a second-hand book specific: edition, publication year, condition, ISBN, and seller notes.",
-      "An account-scoped Reading Room with Want to read, Reading, and Finished shelves, private notes, and a book-spine view.",
-      "Seller tools for creating, marking, relisting, and deleting listings, plus an admin ledger for inventory and users.",
+      "Checkout claims one copy with an atomic available to reserved update; two buyers racing for the same book produce one order and one 409.",
+      "Buyer-scoped idempotency keys and a unique partial index make a retried order return the same document.",
+      "The order state machine moves pending to paid, fulfilled, cancelled, or refunded, and returns the copy to the shelf on cancel or refund.",
+      "54 API tests and 2 Playwright flows cover purchase, seller fulfilment, cancellation, and the inventory race.",
     ],
     repo: "https://github.com/fk219/FolioFind",
     demo: "https://foliofind.furqankhan.dev",
@@ -498,11 +497,11 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      "A 14-day doctor calendar generated from weekly hospital schedules, with past slots excluded by the API.",
-      "Atomic booking claims produce one appointment under concurrent requests while the losing request receives a conflict response.",
+      "Booking claims are atomic: 100 concurrent requests for one slot produced exactly one confirmed appointment.",
+      "Reschedule, cancellation, and time-limited waitlist offers all preserve the same slot invariant.",
       "Per-hospital tenant isolation keeps doctors, slots, schedules, and appointments inside the right admin account.",
-      "Refresh-token rotation revokes old tokens and rejects reuse, with access tokens kept short lived.",
-      "Admin tools for doctors, availability, bulk slot generation, manual blocking, and an appointment desk.",
+      "A durable outbox with dedupe and retry/backoff records confirmations; the demo uses a log adapter.",
+      "18 API tests, a 76% line coverage gate, Playwright booking E2E, and a 486 req/s p95 58 ms load baseline.",
     ],
     repo: "https://github.com/fk219/Klinikly",
     demo: "https://klinikly.furqankhan.dev",
@@ -582,11 +581,11 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      "A course route that labels lessons, labs, critiques, and projects, with an objective and duration for every step.",
-      "Account-scoped progress with complete and reopen actions, a continue point, and overall learner progress.",
-      "Catalogue search with category, level, and sort controls, plus direct demo enrollment without a payment being taken.",
-      "An admin ledger with real course, learner, enrollment, and order counts, alongside publishing and learner tools.",
-      "An optional Stripe checkout and webhook path retained for production while the public demo runs in mock mode.",
+      "Signed Stripe webhooks verify the raw bytes; delayed payments stay pending, and duplicate deliveries create one enrollment and one receipt.",
+      "A durable receipt outbox retries with exponential backoff and exposes the queue to the admin API.",
+      "Checkout idempotency keys return the stored session URL instead of creating a second order.",
+      "A course route labels lessons, labs, critiques, and projects, with account-scoped progress and a continue point.",
+      "27 API tests and 2 Playwright learner flows cover enrollment, progress, signed webhooks, and the outbox.",
     ],
     contextNote:
       "The live demo uses Stripe mock mode. No payment is collected when you enroll.",
@@ -704,7 +703,7 @@ export const projects: Project[] = [
     name: "PacketAnalyzer",
     shortName: "PacketAnalyzer",
     category: "Network analysis lab",
-    status: "Experiment",
+    status: "Case study",
     featured: false,
     tagline: "Deep packet inspection, in plain sight.",
     description:
@@ -746,11 +745,11 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      "Classic PCAP parsing across little and big endian captures, microsecond and nanosecond timestamps, VLAN tags, and raw IP.",
-      "Application identification from TLS ClientHello SNI, DNS query names, and HTTP Host headers.",
-      "Five-tuple flow aggregation with packet and byte counts, domains, applications, and blocked state.",
-      "Saved analyses keep a snapshot of the blocking rules that were active at the time.",
-      "A synthetic demo capture makes the lab explorable without uploading a private packet trace.",
+      "Disk-streamed uploads and a worker-thread parser, so the API stays responsive while a capture is processed.",
+      "A parser benchmark measured 23,178 packets/s and 3.14 MB/s on the sample capture.",
+      "Durable jobs with progress, resume-on-boot, content+rules+parser dedupe, and a jobs API.",
+      "Classic PCAP parsing across endianness, VLAN tags, TLS SNI, DNS names, and HTTP Host headers.",
+      "9 API tests and a Playwright upload/history flow cover the intake, job, and analysis paths.",
     ],
     contextNote:
       "The browser implementation rebuilds an earlier DPI project. Its original C++ engine and sample captures remain in the repository.",
@@ -782,7 +781,7 @@ export const projects: Project[] = [
     name: "MeshPay",
     shortName: "MeshPay",
     category: "Payments systems experiment",
-    status: "Experiment",
+    status: "Case study",
     featured: false,
     tagline: "Offline payments, deferred settlement, one delivery.",
     description:
@@ -825,11 +824,11 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      "A five-phone mesh with four offline relays and one internet bridge, using gossip and per-hop TTL.",
-      "Per-payment hybrid encryption: a fresh AES-256-GCM key wrapped with RSA-2048-OAEP.",
-      "Idempotent settlement keyed by a SHA-256 hash of the ciphertext and enforced with a unique index.",
-      "Demo actions for duplicate storms, tamper detection, replay, and insufficient funds.",
-      "A preserved Java and Spring Boot reference implementation alongside the browser rebuild.",
+      "Atomic MongoDB settlement transactions with a double-entry ledger, 25-way transfer proof, and a failpoint rollback test.",
+      "Durable packet claims plus a unique ciphertext-hash index reject duplicate storms: 20 simultaneous claims produced one settlement.",
+      "Reconciliation reports every account balance and fails loudly; the live demo boots with `transactions: true` and balanced books.",
+      "A local benchmark sustained 50.3 settlements/s at concurrency 5 and 17.28/s at concurrency 20.",
+      "15 API tests and Playwright settlement E2E cover the bridge, claim, ledger, and reconciliation paths.",
     ],
     contextNote:
       "This is a simulation, not a connection to UPI or a bank. It also shows a real limitation: a receiver cannot verify funds offline, so an offline double-spend is possible until one packet settles.",
@@ -904,10 +903,10 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      "Three search indexes side by side: HNSW, KD-tree, and brute force, with cosine, Euclidean, and Manhattan distance.",
-      "A real recall benchmark where every demo vector is a query and recall is measured against brute force.",
-      "Twenty hand-authored 16-dimensional vectors projected into two dimensions with PCA for a readable scatter plot.",
-      "A MongoDB document library with 12 seeded passages and deterministic hash-256 embeddings.",
+      "A 200/1,000/5,000-vector benchmark measured build time, p50/p95, and recall@10; at 16D the KD-tree beat HNSW on latency and recall.",
+      "Three Playwright flows cover search, the in-app benchmark, extractive answers, and library add/delete.",
+      "A real in-app recall benchmark uses every demo vector as a query and measures HNSW against brute force.",
+      "A MongoDB document library holds 12 seeded passages with deterministic hash-256 embeddings.",
       "Extractive RAG returns cited sentences with per-query timings. No language model is called.",
     ],
     contextNote:
@@ -938,22 +937,27 @@ export const projects: Project[] = [
 ];
 
 const FEATURED_ORDER = [
-  "photo-social",
+  "klinikly",
   "research-desk",
   "model-compare",
-  "klinikly",
-  "learnhub",
-  "foliofind",
-  "mood-music",
-  "hooked-on-cakes",
+  "mesh-pay",
+  "packet-analyzer",
+  "photo-social",
 ];
 
-export const featuredProjects = projects
-  .filter((project) => project.featured)
-  .sort(
-    (a, b) =>
-      FEATURED_ORDER.indexOf(a.slug) - FEATURED_ORDER.indexOf(b.slug),
-  );
+const HIDDEN_SLUGS = new Set(["hooked-on-cakes"]);
+const FEATURED_SLUGS = new Set(FEATURED_ORDER);
+
+export const projects = allProjects
+  .filter((project) => !HIDDEN_SLUGS.has(project.slug))
+  .map((project) => ({
+    ...project,
+    featured: FEATURED_SLUGS.has(project.slug),
+  }));
+
+export const featuredProjects = FEATURED_ORDER
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .filter((project): project is Project => Boolean(project));
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
