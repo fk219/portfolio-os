@@ -143,6 +143,8 @@ export default function HomePage() {
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
               {" · "}
               <a href="https://github.com/fk219">GitHub</a>
+              {" · "}
+              <a href="/resume">Resume</a>
             </p>
           </div>
         </main>
