@@ -937,7 +937,23 @@ export const projects: Project[] = [
   },
 ];
 
-export const featuredProjects = projects.filter((project) => project.featured);
+const FEATURED_ORDER = [
+  "photo-social",
+  "research-desk",
+  "model-compare",
+  "klinikly",
+  "learnhub",
+  "foliofind",
+  "mood-music",
+  "hooked-on-cakes",
+];
+
+export const featuredProjects = projects
+  .filter((project) => project.featured)
+  .sort(
+    (a, b) =>
+      FEATURED_ORDER.indexOf(a.slug) - FEATURED_ORDER.indexOf(b.slug),
+  );
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);

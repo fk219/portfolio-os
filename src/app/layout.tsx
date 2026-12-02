@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { OSProvider } from "@/lib/os-context";
 import { MediaPlayerProvider } from "@/lib/media-player";
+import { siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 import "@/styles/icons.css";
 import "@/styles/os.css";
@@ -16,22 +17,16 @@ const inter = Inter({
   fallback: ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_ENV === "production"
-    ? "https://furqankhan.dev"
-    : process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "http://localhost:3000");
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Furqan Khan | PortfolioOS",
-  description:
-    "An interactive macOS and iPhone portfolio for Furqan Khan, founder of FKodeLabs, full-stack developer, and MCA graduate based in Dubai.",
+  title: siteName,
+  description: siteDescription,
   applicationName: "PortfolioOS",
   authors: [{ name: "Furqan Khan", url: "https://github.com/fk219" }],
   creator: "Furqan Khan",
+  publisher: "Furqan Khan",
+  category: "technology",
+  classification: "Portfolio",
   keywords: [
     "Furqan Khan",
     "full-stack developer",
@@ -41,28 +36,44 @@ export const metadata: Metadata = {
     "Node.js",
     "TypeScript",
     "macOS",
+    "Dubai developer",
   ],
   alternates: {
     canonical: "/",
   },
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "PortfolioOS",
+    statusBarStyle: "black-translucent",
+  },
+  formatDetection: {
+    telephone: false,
+  },
   openGraph: {
-    title: "Furqan Khan | PortfolioOS",
+    title: siteName,
     description:
       "Explore Furqan Khan's work through an interactive macOS desktop and iPhone: projects, experience, certifications, and contact details.",
     type: "website",
     locale: "en_US",
     url: "/",
-    siteName: "Furqan Khan | PortfolioOS",
+    siteName,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Furqan Khan | PortfolioOS",
+    title: siteName,
     description:
       "An interactive macOS-inspired portfolio for full-stack developer Furqan Khan.",
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 

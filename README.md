@@ -103,7 +103,7 @@ Two games live inside the Store:
 
 ### Resume and print
 
-The site includes a print-only resume surface and a downloadable two-page PDF at `public/furqan-khan-resume.pdf`. Printing the page uses a dedicated stylesheet that removes the desktop chrome.
+The site includes a dedicated web resume at `/resume`, a print-only resume surface, and a downloadable two-page PDF at `public/furqan-khan-resume.pdf`. The web resume is indexable, links to the PDF, email, and LinkedIn, and prints cleanly without the OS chrome. The Resume app and the iPhone Resume app both link to the same PDF; the desktop toolbar also opens the web version.
 
 ## What works
 
@@ -136,13 +136,24 @@ The site includes a print-only resume surface and a downloadable two-page PDF at
 
 ## Performance and motion
 
+- Lighthouse on the local production build: **93–98 mobile / 95 desktop performance**, with **100 accessibility, 100 best practices, and 100 SEO** on both. Mobile LCP is 1.2 s, CLS is 0, and total blocking time lands between 150 and 320 ms across runs.
 - Every Mac app and every iPhone app loads as its own client chunk. The shell, wallpaper, icons, and data stay in the initial bundle; opening an app fetches only that app's code.
 - App-specific styles ship with their app chunk too: Store/Arcade, DevKit, Career/Links, and LinkedIn/GitHub no longer block the first paint. Initial CSS is about **60 KB transfer / 280 KB decoded** (down from roughly 80 KB / 335 KB).
+- The initial desktop payload is about **213 KB transfer / 733 KB decoded** (down from roughly 260 KB / 966 KB).
 - Dock and Launchpad items prefetch their chunk on hover, focus, or pointer-down, and iOS app icons prefetch on the same intent. A lightweight app-loading state covers the gap without shifting layout.
 - The Dubai weather request starts only when the Utilities page or lock screen is opened, not on the first home-screen paint.
 - The project stack, project gallery, and later iOS project cards use `content-visibility: auto` with intrinsic placeholder sizes, so offscreen work is skipped without moving the scrollbar.
 - Window and app transitions animate transform and opacity with spring easing. Project cards stagger in, and reduced-motion users get the final state without spatial animation.
 - The wallpaper drift and equalizer animations pause when the document is hidden; the wallpaper is static on phones. Window backdrop blur is dropped while dragging or resizing to keep interaction smooth.
+- The site ships a web manifest, 192/512/maskable icons, an Apple touch icon, and a standalone display mode, so it can be installed without the browser chrome.
+
+## Discovery and install
+
+- `app/sitemap.ts` publishes the home page and `/resume`; `app/robots.ts` points crawlers at the sitemap.
+- `page.tsx` emits sanitized JSON-LD for a `Person`, `WebSite`, `ProfilePage`, and an `ItemList` of featured `CreativeWork` projects.
+- `app/manifest.ts` provides a standalone manifest with 192 px, 512 px, and maskable icons; `app/apple-icon.png` supplies the Apple touch icon.
+- Open Graph and Twitter metadata come from the root layout and the generated `opengraph-image.tsx`; canonical URLs follow `NEXT_PUBLIC_SITE_URL`.
+- The OS shell fills the viewport in standalone mode and keeps its reduced-motion and hidden-tab behavior.
 
 ## Architecture
 
@@ -249,22 +260,36 @@ DevKit also sends `HEAD` requests to local assets: `/furqan-khan-resume.pdf`, th
 
 ## Tests
 
-There is no automated test script in `package.json`. The scripted check is the production build:
+The production build runs TypeScript and generates every metadata route:
 
 ```bash
 npm run build
 ```
 
-The build runs TypeScript checks and generates the route and social image; the application icon is a static SVG. GitHub Actions runs `npm ci` and `npm run build` on Node 22 for pushes to `main` and pull requests.
+A seven-test Playwright smoke suite covers the two shells and the recruiter path:
 
-The repository's documented manual QA pass covered the desktop at 1440×900, the iPhone at 390×844, 320×568, and 844×390 landscape, plus Safari, Career, Links, Search, Control Center, the lock screen, both home pages, and Mission Control. The axe pass reported zero WCAG A/AA violations; some contrast checks over wallpaper-backed glass surfaces remained inconclusive.
+```bash
+npm run test:e2e
+```
+
+- The web resume at `/resume` renders with the PDF download link.
+- Desktop entry: menu bar, Dock, and initial Finder window.
+- A case study opened from Finder and closed again.
+- Control Center and Mission Control opened and dismissed.
+- iPhone home-page switching and a real swipe to the Utilities page.
+- An iPhone app opened from the App Library and dismissed with the home gesture.
+- Notification Center and Control Center pulled down from the top edge at 390 × 844.
+
+Tests run against `npm start` on port 3100. Locally Playwright uses the installed Chrome; CI installs Chromium. GitHub Actions runs `npm ci`, `npm run build`, and the smoke suite on Node 22 for pushes to `main` and pull requests, and uploads the Playwright report on failure.
+
+The repository's documented manual QA pass covered the desktop at 1440×900, the iPhone at 390×844, 320×568, and 844×390 landscape, plus Safari, Career, Links, Search, Control Center, the lock screen, all home pages, and Mission Control. The axe pass reported zero WCAG A/AA violations; some contrast checks over wallpaper-backed glass surfaces remained inconclusive.
 
 ## Deployment
 
 - **Hosting:** Vercel serves the production build at https://furqankhan.dev.
 - **Environment:** set `NEXT_PUBLIC_SITE_URL=https://furqankhan.dev` in production. On Vercel, `VERCEL_URL` is the fallback for preview deployments. There are no secrets, database URLs, or server-only variables.
 - **Runtime:** Next.js 16.4.6 and React 19.3.1, with Node 22 pinned in `.nvmrc` and CI. The app has no API routes or server state.
-- **CI:** `.github/workflows/ci.yml` installs with `npm ci` and runs `npm run build` on Node 22, with the production site URL.
+- **CI:** `.github/workflows/ci.yml` installs with `npm ci`, runs `npm run build`, installs Chromium, and runs the Playwright smoke suite on Node 22, with the production site URL.
 
 ## Limits and notes
 

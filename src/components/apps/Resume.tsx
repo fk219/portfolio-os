@@ -7,6 +7,7 @@ import { featuredProjects } from "@/data/projects";
 import { copyText } from "@/lib/clipboard";
 import { SystemIcon } from "@/components/icons/SystemIcon";
 import { ResumeSheet } from "./ResumeSheet";
+import "@/styles/career.css";
 
 export function Resume() {
   const [copyStatus, setCopyStatus] = useState("");
@@ -73,7 +74,14 @@ export function Resume() {
         <div className="resume__toolbar-label">
           <SystemIcon name="document" size={13} />
           <span>Resume</span>
-          <span className="resume__toolbar-meta">Printable preview</span>
+          <a
+            className="resume__toolbar-meta"
+            href="/resume"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Web version
+          </a>
         </div>
         <div className="resume__toolbar-actions">
           <span className="resume__copy-status" aria-live="polite">

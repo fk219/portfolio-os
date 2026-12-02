@@ -513,6 +513,10 @@ kbd {
     break-inside: avoid;
   }
 
+  .print-only-resume .resume__section--work {
+    break-before: page;
+  }
+
   .print-only-resume .resume__section h3 {
     margin-bottom: 5pt;
     font-size: 8pt;
@@ -585,11 +589,15 @@ kbd {
   }
 
   .print-only-resume .resume__certifications {
+    display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 5pt 18pt;
   }
 
   .print-only-resume .resume__certifications > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
     break-inside: avoid;
   }
 
@@ -667,5 +675,15 @@ html[data-page-hidden="true"] .ios-music__tiny-bars i {
 
   html {
     scroll-behavior: auto !important;
+  }
+}
+
+/* Installed app ------------------------------------------------------------- */
+
+@media (display-mode: standalone) {
+  html,
+  body {
+    height: 100dvh;
+    overscroll-behavior: none;
   }
 }

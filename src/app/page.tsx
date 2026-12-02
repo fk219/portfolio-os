@@ -2,10 +2,90 @@
 import { ResumeSheet } from "@/components/apps/ResumeSheet";
 import { profile } from "@/data/profile";
 import { featuredProjects, projects } from "@/data/projects";
+import { absoluteUrl, siteDescription, siteName } from "@/lib/site";
+
+const personId = absoluteUrl("/#person");
+const websiteId = absoluteUrl("/#website");
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: profile.name,
+      url: absoluteUrl("/"),
+      jobTitle: profile.role,
+      description: profile.summary,
+      email: `mailto:${profile.email}`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Dubai",
+        addressCountry: "AE",
+      },
+      worksFor: {
+        "@type": "Organization",
+        name: profile.company,
+        url: profile.companyUrl,
+      },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: profile.educationDetails.institution,
+      },
+      sameAs: [
+        profile.socials.github,
+        profile.socials.linkedin,
+        profile.socials.twitter,
+      ],
+      knowsAbout: Object.values(profile.skills).flat(),
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: absoluteUrl("/"),
+      name: siteName,
+      description: siteDescription,
+      inLanguage: "en",
+      author: { "@id": personId },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": absoluteUrl("/#page"),
+      url: absoluteUrl("/"),
+      name: siteName,
+      isPartOf: { "@id": websiteId },
+      about: { "@id": personId },
+      mainEntity: { "@id": personId },
+    },
+    {
+      "@type": "ItemList",
+      name: "Selected work",
+      itemListElement: featuredProjects.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "CreativeWork",
+          name: project.name,
+          description: project.tagline,
+          url: project.demo ?? project.repo,
+          codeRepository: project.repo,
+          applicationCategory: project.category,
+          creator: { "@id": personId },
+        },
+      })),
+    },
+  ],
+};
 
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <ExperienceShell />
       <div className="print-only-resume" aria-hidden="true">
         <ResumeSheet />

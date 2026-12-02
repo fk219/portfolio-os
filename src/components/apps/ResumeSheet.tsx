@@ -92,7 +92,7 @@ export function ResumeSheet() {
         </section>
       )}
 
-      <section className="resume__section">
+      <section className="resume__section resume__section--work">
         <h3>Selected Work</h3>
         <div className="resume__projects">
           {featuredProjects.map((project) => (

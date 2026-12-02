@@ -2,6 +2,7 @@
 
 import { ResumeSheet } from "@/components/apps/ResumeSheet";
 import { SystemIcon } from "@/components/icons/SystemIcon";
+import "@/styles/career.css";
 
 export function IOSResumeApp() {
   return (

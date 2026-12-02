@@ -14,14 +14,15 @@ Eleven repositories are public, and every project page links its source next to 
 
 - Live: https://photosocial.furqankhan.dev
 - Demo: `demo_photo` / `DemoPhotoSocial2026!`
-- Press **Use demo account** on the sign-in page. The account is shared and already has posts, stories, messages, notifications and a saved post.
-- The API runs on Render's free plan, so the first request after idle may take up to a minute.
+- Press **Use demo account** on the sign-in page. The account is shared and has six seeded posts, a comment, and a clean feed. The direct-message inbox is intentionally empty; the profile and Explore grid are the best tour.
+- The API runs on Render's free plan, so the first request after idle may take up to a minute. The sign-in screen and project page assume that; direct links still work once the API wakes.
 
 ### ModelCompare
 
 - Live: https://modelcompare.furqankhan.dev
 - No login. Choose a starter prompt or write one, then send it.
 - The deployed demo runs the fixed Cohere vs Groq pair. The OpenRouter model catalog and selectors are wired and activate when an OpenRouter key is configured.
+- On the free plan the arena can be asleep. The UI shows a "waking the arena" state, retries on its own, and offers a Retry button if the first wake takes too long; a queued bout starts as soon as the API answers.
 
 ### ResearchDesk
 
