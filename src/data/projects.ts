@@ -625,7 +625,7 @@ const allProjects: Project[] = [
     shortName: "Hooked",
     category: "Cake commerce platform",
     status: "Case study",
-    featured: true,
+    featured: false,
     tagline: "A patisserie storefront with the back office to match.",
     description:
       "Hooked on Cakes is a full-stack shop for celebration cakes with a storefront for customers and a separate dashboard for the owner. Customers can configure a cake, place a cash-on-delivery order, leave a review, and track an order. The admin app handles products, inventory, orders, users, and revenue.",
@@ -668,13 +668,13 @@ const allProjects: Project[] = [
       },
     ],
     highlights: [
+      "Razorpay webhooks verify the raw-body signature, check the amount, and update orders idempotently; a checkout signature endpoint covers the client callback.",
+      "Order creation accepts buyer-scoped idempotency keys, computes every line price on the server, and validates quantity and size.",
       "A storefront with product search and filtering, cart, checkout, order history, profiles, addresses, and reviews.",
-      "Cash-on-delivery checkout with server-side order records and owner-side status updates.",
       "A photographic atelier for format, crumb, finish, inscription, and a live estimate.",
-      "A separate admin dashboard for revenue and order charts, product CRUD, inventory, order status, and customers.",
-      "Cloudinary image uploads and transactional email notifications behind the shop.",
+      "32 API tests cover signed webhooks, bad signatures, amount mismatches, duplicate deliveries, order replay, and server-side pricing.",
     ],
-    // Source stays private until the credentials in git history are rotated and purged.
+    repo: "https://github.com/fk219/HookedOnCakes",
     demo: "https://hookedoncakes.furqankhan.dev",
     adminDemo: "https://hookedoncakes-admin.furqankhan.dev/admin/",
     screenshots: [
@@ -945,15 +945,12 @@ const FEATURED_ORDER = [
   "photo-social",
 ];
 
-const HIDDEN_SLUGS = new Set(["hooked-on-cakes"]);
 const FEATURED_SLUGS = new Set(FEATURED_ORDER);
 
-export const projects = allProjects
-  .filter((project) => !HIDDEN_SLUGS.has(project.slug))
-  .map((project) => ({
-    ...project,
-    featured: FEATURED_SLUGS.has(project.slug),
-  }));
+export const projects = allProjects.map((project) => ({
+  ...project,
+  featured: FEATURED_SLUGS.has(project.slug),
+}));
 
 export const featuredProjects = FEATURED_ORDER
   .map((slug) => projects.find((project) => project.slug === slug))
