@@ -353,6 +353,12 @@ const allProjects: Project[] = [
         height: 1000,
       },
       {
+        src: "/projects/research-desk/sign-in.png",
+        alt: "ResearchDesk sign-in page with a pinned source specimen beside the form",
+        width: 1450,
+        height: 1000,
+      },
+      {
         src: "/projects/research-desk/answer.png",
         alt: "ResearchDesk research memo with a sourced answer and numbered citations",
         width: 1440,
