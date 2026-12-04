@@ -109,20 +109,20 @@ const allProjects: Project[] = [
     screenshots: [
       {
         src: "/projects/photo-social/home.png",
-        alt: "PhotoSocial Following feed with the story rail and a post card",
-        width: 1425,
+        alt: "PhotoSocial Following feed with the story rail and a framed post",
+        width: 1435,
         height: 1000,
       },
       {
         src: "/projects/photo-social/explore.png",
-        alt: "PhotoSocial Explore grid of photos from the community",
-        width: 1425,
+        alt: "PhotoSocial Explore page styled as a public contact sheet with numbered frames",
+        width: 1435,
         height: 1000,
       },
       {
         src: "/projects/photo-social/profile.png",
-        alt: "PhotoSocial profile for @demo_photo with a six-photo grid and follower counts",
-        width: 1425,
+        alt: "PhotoSocial profile for @demo_photo with a six-photo contact sheet",
+        width: 1435,
         height: 1000,
       },
     ],
@@ -425,7 +425,7 @@ const allProjects: Project[] = [
     screenshots: [
       {
         src: "/projects/foliofind/home.png",
-        alt: "FolioFind home page with a searchable grid of second-hand book listings",
+        alt: "FolioFind home page with a physical reading room shelf and a book cart",
         width: 1440,
         height: 1100,
       },
@@ -509,7 +509,7 @@ const allProjects: Project[] = [
     screenshots: [
       {
         src: "/projects/klinikly/home.png",
-        alt: "Klinikly patient home page with specialist search and care categories",
+        alt: "Klinikly patient home page with a live four-day availability board",
         width: 1440,
         height: 1000,
       },
