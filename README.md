@@ -40,7 +40,7 @@ The 11 projects below are the content of the desktop. Each case study has screen
 | MeshPay | Offline mesh payments simulation with deferred settlement | https://meshpay.furqankhan.dev |
 | VectorSearch | HNSW, KD-tree, and extractive RAG lab | https://vectorsearch.furqankhan.dev |
 
-All source repositories are public except Hooked on Cakes, which stays private until the credentials in its git history are rotated and purged. Every live demo is public.
+All twelve source repositories are public. Every live demo is public.
 
 ## The signature idea
 
@@ -296,7 +296,7 @@ The repository's documented manual QA pass covered the desktop at 1440×900, the
 - Mail is a front-end composer. It opens the visitor's mail app with a prefilled message; the website sends nothing.
 - Calendar events, settings, Bug Hunt and Snake best scores, and the dismissed-notification list are stored in the browser.
 - There is no server, database, or user account, so nothing syncs across devices.
-- Project links point to their existing live deployments and repositories. All source repositories are public except Hooked on Cakes, whose history still needs cleaning.
+- Project links point to their existing live deployments and repositories. All twelve source repositories are public.
 - Safari embeds sites in an iframe. Sites that block framing will not render inside the window; use the open-in-new-tab path for those.
 - Weather and GitHub data depend on public APIs, network access, and GitHub's unauthenticated rate limit. DevKit shows a failed check when a service is unavailable.
 - The DevKit playground evaluates expressions in the page with project data. It is a convenience tool, not a security sandbox.
