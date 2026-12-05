@@ -505,10 +505,11 @@ const allProjects: Project[] = [
     ],
     highlights: [
       "Booking claims are atomic: 100 concurrent requests for one slot produced exactly one confirmed appointment.",
-      "Reschedule, cancellation, and time-limited waitlist offers all preserve the same slot invariant.",
+      "Reschedule, cancellation, and time-limited waitlist offers all preserve the same slot invariant; reschedule runs in a MongoDB transaction on a replica set.",
       "Per-hospital tenant isolation keeps doctors, slots, schedules, and appointments inside the right admin account.",
+      "Weekly schedules are interpreted in each hospital's IANA timezone; DST-skipped wall times are omitted, and API responses carry the timezone plus a local date for display.",
       "A durable outbox with dedupe and retry/backoff records confirmations; the demo uses a log adapter.",
-      "29 API tests, an 84.89% line coverage gate, Playwright booking E2E, and a 486 req/s p95 58 ms load baseline.",
+      "34 API tests, an 85.67% line coverage gate, Playwright booking E2E, and a 486 req/s p95 58 ms load baseline.",
     ],
     repo: "https://github.com/fk219/Klinikly",
     demo: "https://klinikly.furqankhan.dev",
