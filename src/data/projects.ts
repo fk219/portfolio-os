@@ -667,7 +667,7 @@ const allProjects: Project[] = [
       {
         label: "Media & mail",
         summary: "Cake photography and transactional messages around each order.",
-        items: ["Cloudinary", "Transactional email"],
+        items: ["Cloudinary", "Resend", "Mongo email outbox"],
       },
       {
         label: "Delivery",
@@ -678,7 +678,8 @@ const allProjects: Project[] = [
     highlights: [
       "Inventory is reserved atomically per product size, so concurrent orders cannot oversell; cancellation and pre-delivery refunds restock exactly once.",
       "A strict order state machine records every transition in an audit trail; admins can mark a cash order paid, refund it, and adjust stock from a ledger.",
-      "41 API tests and a Playwright checkout/cancel flow cover signed webhooks, idempotency, stock races, refunds, and the state machine.",
+      "Order and account email intents are written to a Mongo outbox in the same transaction as the change, then delivered by a leased worker with retry/backoff and an owner-facing queue.",
+      "48 API tests and a Playwright checkout/cancel flow cover signed webhooks, idempotency, stock races, refunds, the state machine, and outbox retries.",
       "Razorpay webhooks verify the raw-body signature, check the amount, and update orders idempotently; a checkout signature endpoint covers the client callback.",
       "Order creation accepts buyer-scoped idempotency keys, computes every line price on the server, and validates quantity and size.",
     ],
@@ -743,8 +744,8 @@ const allProjects: Project[] = [
       },
       {
         label: "Data",
-        summary: "Every analysis keeps the rules that were active when it ran.",
-        items: ["MongoDB", "Saved analyses", "Blocked state"],
+        summary: "Every analysis keeps the rules that were active when it ran, and capture bytes live in GridFS until the worker finishes.",
+        items: ["MongoDB", "GridFS captures", "Saved analyses", "Blocked state"],
       },
       {
         label: "Reference",
@@ -753,11 +754,11 @@ const allProjects: Project[] = [
       },
     ],
     highlights: [
-      "Disk-streamed uploads and a worker-thread parser, so the API stays responsive while a capture is processed.",
+      "Uploads are staged on disk, stored in MongoDB GridFS, and parsed in a worker thread, so a restart or a different API instance can finish a queued job.",
       "A parser benchmark measured 23,178 packets/s and 3.14 MB/s on the sample capture.",
       "Durable jobs with progress, resume-on-boot, content+rules+parser dedupe, and a jobs API.",
       "Classic PCAP parsing across endianness, VLAN tags, TLS SNI, DNS names, and HTTP Host headers.",
-      "9 API tests and a Playwright upload/history flow cover the intake, job, and analysis paths.",
+      "10 API tests and a Playwright upload/history flow cover the intake, job, and analysis paths.",
     ],
     contextNote:
       "The browser implementation rebuilds an earlier DPI project. Its original C++ engine and sample captures remain in the repository.",
