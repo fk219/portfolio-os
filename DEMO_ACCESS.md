@@ -6,7 +6,7 @@ For the step-by-step route, exact credentials, the first three clicks in each ap
 
 ## Source access
 
-Twelve repositories are public, and every project page links its source next to the live demo. Hooked on Cakes is public; its exposed credentials were rotated or revoked, and the remaining history note is documented in that repository's `SECURITY.md`. Each public repository has a full README covering the stack, architecture, setup, and API.
+Twelve repositories are public, and every project page links its source next to the live demo. Hooked on Cakes is public; its repository was recreated from a clean single-commit snapshot on 2026-12-07, and the old history is retained only in the private `HookedOnCakes-archive` repository. Each public repository has a full README covering the stack, architecture, setup, and API.
 
 ## Featured product demos
 
