@@ -50,3 +50,7 @@ The site itself is static on Vercel — no cold start. The projects it links to 
 npm run build
 npm run test:e2e
 ```
+
+## Live LCP check
+
+Measured on the live site at 1440x900, warm: LCP 1.72 s (boot-screen logo) - inside the 2.5 s threshold. Field data should come from Lighthouse or RUM rather than this single check.
