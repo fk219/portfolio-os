@@ -1,0 +1,11 @@
+flowchart LR
+  V[Visitor] -->|/| NEXT[Next.js static shell]
+  NEXT --> WM[Window manager<br/>focus drag resize stack]
+  WM --> DOCK[Dock + menu bar<br/>running indicators]
+  WM --> OV[Overlays<br/>Spotlight Launchpad Mission Control]
+  NEXT --> APPS[App registry<br/>16 Mac + iOS apps]
+  APPS --> DATA[(Typed data modules<br/>projects profile career)]
+  DATA --> PV[Project views<br/>case studies + proof links]
+  NEXT --> IOS[iPhone shell<br/>same data second surface]
+  NEXT --> RS[/resume route<br/>indexable + PDF/]
+  NEXT --> RES[No-JS fallback<br/>projects + contacts]

@@ -42,6 +42,7 @@ export interface Project {
   repo?: string;
   demo?: string;
   adminDemo?: string;
+  caseStudy?: string;
   screenshots: ProjectScreenshot[];
   cover: {
     from: string;
@@ -429,6 +430,8 @@ const allProjects: Project[] = [
     ],
     repo: "https://github.com/fk219/FolioFind",
     demo: "https://foliofind.furqankhan.dev",
+    caseStudy:
+      "https://github.com/fk219/FolioFind/blob/main/docs/case-study.md",
     screenshots: [
       {
         src: "/projects/foliofind/home.png",
@@ -514,6 +517,8 @@ const allProjects: Project[] = [
     repo: "https://github.com/fk219/Klinikly",
     demo: "https://klinikly.furqankhan.dev",
     adminDemo: "https://klinikly-admin.furqankhan.dev",
+    caseStudy:
+      "https://github.com/fk219/Klinikly/blob/master/docs/case-study.md",
     screenshots: [
       {
         src: "/projects/klinikly/home.png",
@@ -600,6 +605,8 @@ const allProjects: Project[] = [
     repo: "https://github.com/fk219/Learn-Hub",
     demo: "https://learnhub.furqankhan.dev",
     adminDemo: "https://learnhub-admin.furqankhan.dev",
+    caseStudy:
+      "https://github.com/fk219/Learn-Hub/blob/master/docs/case-study.md",
     screenshots: [
       {
         src: "/projects/learnhub/home.png",
@@ -686,6 +693,8 @@ const allProjects: Project[] = [
     repo: "https://github.com/fk219/HookedOnCakes",
     demo: "https://hookedoncakes.furqankhan.dev",
     adminDemo: "https://hookedoncakes-admin.furqankhan.dev/admin/",
+    caseStudy:
+      "https://github.com/fk219/HookedOnCakes/blob/main/docs/case-study.md",
     screenshots: [
       {
         src: "/projects/hooked-on-cakes/home.png",

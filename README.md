@@ -12,6 +12,14 @@ This is [Furqan Khan's portfolio](https://furqankhan.dev): the projects, experie
 
 **Live:** https://furqankhan.dev · **Source:** https://github.com/fk219/portfolio-os
 
+## Review this project
+
+- [Case study](docs/case-study.md): the portfolio-as-OS design, data isolation, and trade-offs.
+- [Architecture](docs/architecture.svg): shell, window manager, app registry, data modules, and the iPhone surface.
+- [90-second walkthrough](docs/walkthrough.md): the recruiter tour and what to say.
+- [Security and performance pass](docs/security-performance.md): client safety, keepalive strategy, and build evidence.
+- [CI](https://github.com/fk219/portfolio-os/actions/workflows/ci.yml): production build plus 7 Playwright smoke tests.
+
 ![PortfolioOS desktop](docs/portfolio-desktop.png)
 
 ![PortfolioOS iPhone home screen](docs/portfolio-iphone.png)

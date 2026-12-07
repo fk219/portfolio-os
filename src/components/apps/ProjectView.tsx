@@ -102,6 +102,17 @@ export function ProjectView({ slug }: ProjectViewProps) {
                   <SystemIcon name="external" size={11} />
                 </a>
               )}
+              {project.caseStudy && (
+                <a
+                  className="os-secondary-button"
+                  href={project.caseStudy}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Read the case study
+                  <SystemIcon name="external" size={11} />
+                </a>
+              )}
               {project.demo && project.repo && (
                 <a
                   className="os-secondary-button"
