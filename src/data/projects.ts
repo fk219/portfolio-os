@@ -43,6 +43,8 @@ export interface Project {
   demo?: string;
   adminDemo?: string;
   caseStudy?: string;
+  video?: string;
+  videoPoster?: string;
   screenshots: ProjectScreenshot[];
   cover: {
     from: string;
@@ -519,6 +521,8 @@ const allProjects: Project[] = [
     adminDemo: "https://klinikly-admin.furqankhan.dev",
     caseStudy:
       "https://github.com/fk219/Klinikly/blob/master/docs/case-study.md",
+    video: "/videos/klinikly.mp4",
+    videoPoster: "/videos/klinikly-poster.jpg",
     screenshots: [
       {
         src: "/projects/klinikly/home.png",

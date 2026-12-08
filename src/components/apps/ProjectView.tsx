@@ -149,6 +149,20 @@ export function ProjectView({ slug }: ProjectViewProps) {
         </header>
 
         <div className="project-view__media">
+          {project.video && (
+            <div className="project-view__video">
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                poster={project.videoPoster}
+                src={project.video}
+              />
+              <span className="project-view__video-label">
+                Product tour · {project.name}
+              </span>
+            </div>
+          )}
           {project.screenshots[0] ? (
             <a
               className="project-view__browser"
