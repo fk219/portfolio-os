@@ -706,6 +706,8 @@ const allProjects: Project[] = [
     ],
     repo: "https://github.com/fk219/HookedOnCakes",
     demo: "https://hookedoncakes.furqankhan.dev",
+    video: "/videos/hookedoncakes.mp4",
+    videoPoster: "/videos/hookedoncakes-poster.jpg",
     adminDemo: "https://hookedoncakes-admin.furqankhan.dev/admin/",
     caseStudy:
       "https://github.com/fk219/HookedOnCakes/blob/main/docs/case-study.md",
