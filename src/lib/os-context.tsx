@@ -139,6 +139,7 @@ export function OSProvider({ children }: { children: ReactNode }) {
   const isCompact = useMediaQuery("(max-width: 940px)");
   const settingsLoaded = useRef(false);
   const autoOpenedFinder = useRef(false);
+  const overlayRef = useRef<OverlayId | null>(null);
 
   const resolvedTheme: ResolvedTheme =
     settings.appearance === "auto"
@@ -500,10 +501,17 @@ export function OSProvider({ children }: { children: ReactNode }) {
     if (autoOpenedFinder.current) return;
     autoOpenedFinder.current = true;
     const timer = window.setTimeout(() => {
+      // Never steal focus from a panel the visitor opened in the first moment
+      // on the desktop (Control Center, Notification Center, a menu).
+      if (overlayRef.current) return;
       openApp("finder");
     }, 260);
     return () => window.clearTimeout(timer);
   }, [hydrated, openApp, phase]);
+
+  useEffect(() => {
+    overlayRef.current = overlay;
+  }, [overlay]);
 
   useEffect(() => {
     let frame = 0;
