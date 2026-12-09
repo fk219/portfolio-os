@@ -197,6 +197,8 @@ const allProjects: Project[] = [
       "The live demo opens in one click from the sign-in page. The camera path runs in the browser, and the API uses Render's free plan, so the first request after idle may take a moment.",
     repo: "https://github.com/fk219/mood-music",
     demo: "https://moodmusic.furqankhan.dev",
+    video: "/videos/moodmusic.mp4",
+    videoPoster: "/videos/moodmusic-poster.jpg",
     screenshots: [
       {
         src: "/projects/mood-music/home.png",
