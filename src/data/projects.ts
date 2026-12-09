@@ -438,6 +438,8 @@ const allProjects: Project[] = [
     ],
     repo: "https://github.com/fk219/FolioFind",
     demo: "https://foliofind.furqankhan.dev",
+    video: "/videos/foliofind.mp4",
+    videoPoster: "/videos/foliofind-poster.jpg",
     caseStudy:
       "https://github.com/fk219/FolioFind/blob/main/docs/case-study.md",
     screenshots: [
