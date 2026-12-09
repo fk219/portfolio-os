@@ -110,6 +110,8 @@ const allProjects: Project[] = [
       "The live demo uses the shared demo_photo account, pre-filled on the sign-in page. The API runs on Render's free plan, so the first request after idle may take a moment.",
     repo: "https://github.com/fk219/photo-social",
     demo: "https://photosocial.furqankhan.dev",
+    video: "/videos/photosocial.mp4",
+    videoPoster: "/videos/photosocial-poster.jpg",
     screenshots: [
       {
         src: "/projects/photo-social/home.png",
@@ -270,6 +272,8 @@ const allProjects: Project[] = [
       "The live demo runs the no-key fallback pair, Cohere vs Groq. The OpenRouter catalog and selectors are wired and activate with an OpenRouter key. The API is on Render's free plan, so a cold start can take up to a minute.",
     repo: "https://github.com/fk219/model-compare",
     demo: "https://modelcompare.furqankhan.dev",
+    video: "/videos/modelcompare.mp4",
+    videoPoster: "/videos/modelcompare-poster.jpg",
     screenshots: [
       {
         src: "/projects/model-compare/home.png",
