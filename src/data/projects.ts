@@ -274,8 +274,8 @@ const allProjects: Project[] = [
       "The live demo runs the no-key fallback pair, Cohere vs Groq. The OpenRouter catalog and selectors are wired and activate with an OpenRouter key. The API is on Render's free plan, so a cold start can take up to a minute.",
     repo: "https://github.com/fk219/model-compare",
     demo: "https://modelcompare.furqankhan.dev",
-    video: "/videos/modelcompare.mp4",
-    videoPoster: "/videos/modelcompare-poster.jpg",
+    video: "/videos/model-compare.mp4",
+    videoPoster: "/videos/model-compare-poster.jpg",
     screenshots: [
       {
         src: "/projects/model-compare/home.png",
