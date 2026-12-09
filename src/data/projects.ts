@@ -856,6 +856,8 @@ const allProjects: Project[] = [
       "This is a simulation, not a connection to UPI or a bank. It also shows a real limitation: a receiver cannot verify funds offline, so an offline double-spend is possible until one packet settles.",
     repo: "https://github.com/fk219/mesh-pay",
     demo: "https://meshpay.furqankhan.dev",
+    video: "/videos/meshpay.mp4",
+    videoPoster: "/videos/meshpay-poster.jpg",
     screenshots: [
       {
         src: "/projects/mesh-pay/home.png",
