@@ -616,6 +616,8 @@ const allProjects: Project[] = [
       "The live demo uses Stripe mock mode. No payment is collected when you enroll.",
     repo: "https://github.com/fk219/Learn-Hub",
     demo: "https://learnhub.furqankhan.dev",
+    video: "/videos/learnhub.mp4",
+    videoPoster: "/videos/learnhub-poster.jpg",
     adminDemo: "https://learnhub-admin.furqankhan.dev",
     caseStudy:
       "https://github.com/fk219/Learn-Hub/blob/master/docs/case-study.md",
