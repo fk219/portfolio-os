@@ -953,6 +953,8 @@ const allProjects: Project[] = [
       "The live demo uses lexical hash-256 embeddings rather than a transformer, and the interface says so. The original C++ vector database is preserved in the repository.",
     repo: "https://github.com/fk219/vector-search",
     demo: "https://vectorsearch.furqankhan.dev",
+    video: "/videos/vectorsearch.mp4",
+    videoPoster: "/videos/vectorsearch-poster.jpg",
     screenshots: [
       {
         src: "/projects/vector-search/home.png",
