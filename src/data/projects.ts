@@ -353,6 +353,8 @@ const allProjects: Project[] = [
       "The live API runs on Render's free plan and answers through Groq and Tavily. The one-click demo desk is shared and seeded with three sample notes.",
     repo: "https://github.com/fk219/research-desk",
     demo: "https://researchdesk.furqankhan.dev",
+    video: "/videos/researchdesk.mp4",
+    videoPoster: "/videos/researchdesk-poster.jpg",
     screenshots: [
       {
         src: "/projects/research-desk/home.png",
