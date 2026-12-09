@@ -789,6 +789,8 @@ const allProjects: Project[] = [
       "The browser implementation rebuilds an earlier DPI project. Its original C++ engine and sample captures remain in the repository.",
     repo: "https://github.com/fk219/packet-analyzer",
     demo: "https://packetanalyzer.furqankhan.dev",
+    video: "/videos/packetanalyzer.mp4",
+    videoPoster: "/videos/packetanalyzer-poster.jpg",
     screenshots: [
       {
         src: "/projects/packet-analyzer/home.png",
