@@ -987,6 +987,9 @@
 }
 
 .project-view__media {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.5vw, 30px);
   margin: 0 42px 32px;
 }
 
